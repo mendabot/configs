@@ -1,6 +1,6 @@
 {
 	"name": "@mendabot/release-scripts",
-	"version": "0.0.2",
+	"version": "0.1.0",
 	"description": "Scripts used for releasing our packages",
 	"keywords": [
 		"changelog",

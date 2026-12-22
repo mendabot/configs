@@ -1,3 +1,13 @@
+## [0.1.0](https://github.com/mendabot/configs/compare/v0.0.2...v0.1.0) (2026-12-22)
+
+### Features
+
+* post release notes to Discord ([#14](https://github.com/mendabot/configs/issues/14)) ([c30f104](https://github.com/mendabot/configs/commit/c30f1043d4658006f0a33f611c02ffc81ab92fd2))
+
+### Chores
+
+* use shared actions from mendabot/actions ([6c93d26](https://github.com/mendabot/configs/commit/6c93d26b04be77cd6df8c1499d142eec9e29a071))
+
 ## [0.0.2](https://github.com/mendabot/configs/compare/v0.0.1...v0.0.2) (2026-08-15)
 
 ### Chores
