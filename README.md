@@ -66,5 +66,6 @@ export default createSemanticReleaseConfig({
 ```
 
 `createSemanticReleaseConfig` bumps the version in every workspace `package.json`, refreshes
-`pnpm-lock.yaml`, writes `CHANGELOG.md`, and tags as `v<version>`. It expects the consuming repo to
-be a pnpm workspace releasing from `main`.
+`pnpm-lock.yaml`, writes `CHANGELOG.md`, and tags as `v<version>`. With `webhookUrl` it also posts
+the release notes to Discord. It expects the consuming repo to be a pnpm workspace releasing from
+`main`.
