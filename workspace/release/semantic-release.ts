@@ -6,12 +6,14 @@ import type { GlobalConfig } from 'semantic-release'
 interface SemanticReleaseOptions {
 	additionalAssets?: string[]
 	repositoryUrl: string
+	webhookUrl?: string
 	workspaceRoot: string
 }
 
 export function createSemanticReleaseConfig({
 	additionalAssets = [],
 	repositoryUrl,
+	webhookUrl,
 	workspaceRoot,
 }: SemanticReleaseOptions): GlobalConfig {
 	const workspacePackages = globSync(`${workspaceRoot}/**/package.json`, {
@@ -27,6 +29,12 @@ export function createSemanticReleaseConfig({
 				'@semantic-release/exec',
 				{
 					prepareCmd: 'node ./node_modules/@mendabot/release-scripts/dist/cli.js before-release ${nextRelease.version}',
+					// This command runs in a shell, and the notes hold text from commits. In double quotes, the shell runs
+					// `this` and $(this). In single quotes it runs nothing, and only ' has to be escaped, as '"'"'.
+					// The webhook address has quotes too, so a release doesn't fail when the secret isn't set.
+					...(webhookUrl !== undefined && {
+						successCmd: `node ./node_modules/@mendabot/release-scripts/dist/cli.js after-release '${repositoryUrl}' \${nextRelease.version} '\${nextRelease.notes.replaceAll("'", \`'"'"'\`)}' \${nextRelease.gitTag} '${webhookUrl}'`,
+					}),
 				},
 			],
 			[
